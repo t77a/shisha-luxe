@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHISHA LUXE — Премиальные стеклянные конструкции</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;
+--accent:#c9a87c;--accent2:#e8d5b5;
+--text:#fff;--text2:#b0b0b0;--text3:#666;
+--glass:rgba(255,255,255,0.05);--glass2:rgba(255,255,255,0.08);
+--border:rgba(255,255,255,0.1);
+--shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:0.02em}
+a{color:inherit;text-decoration:none;transition:all .3s}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* Splash Screen */
+#splash{position:fixed;inset:0;background:#000;z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1s ease}
+#splash.hidden{opacity:0;pointer-events:none}
+.splash-glass{position:relative;width:300px;height:400px;border:1px solid rgba(255,255,255,0.2);border-radius:4px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));backdrop-filter:blur(10px);animation:glassAppear 2s ease forwards}
+.splash-shine{position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shine 2s ease forwards 1s}
+.splash-logo{margin-top:40px;font-family:'Cormorant Garamond',serif;font-size:2.5rem;letter-spacing:0.3em;opacity:0;animation:logoAppear 1s ease forwards 2s;color:var(--accent)}
+.splash-sub{margin-top:10px;font-size:0.7rem;letter-spacing:0.5em;color:var(--text2);opacity:0;animation:logoAppear 1s ease forwards 2.3s}
+@keyframes glassAppear{0%{opacity:0;transform:scale(0.9)}100%{opacity:1;transform:scale(1)}}
+@keyframes shine{0%{left:-100%}100%{left:200%}}
+@keyframes logoAppear{to{opacity:1}}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:rgba(10,10,10,0.3);backdrop-filter:blur(20px);border-bottom:1px solid transparent}
+header.scrolled{background:rgba(10,10,10,0.85);border-bottom:1px solid var(--border);padding:15px 40px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:0.2em;font-weight:500}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:30px;align-items:center}
+nav a{font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);position:relative;cursor:pointer}
+nav a:hover{color:var(--text)}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+nav a:hover::after{width:100%}
+.header-right{display:flex;align-items:center;gap:20px}
+.lang-switch{display:flex;gap:5px;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:4px}
+.lang-btn{padding:6px 14px;font-size:0.75rem;border-radius:16px;transition:all .3s;letter-spacing:0.1em}
+.lang-btn.active{background:var(--accent);color:#000}
+.cart-btn{position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;transition:all .3s;cursor:pointer}
+.cart-btn:hover{background:var(--glass2);border-color:var(--accent)}
+.cart-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;top:-5px;right:-5px;background:var(--accent);color:#000;font-size:0.65rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
+.burger{display:none;flex-direction:column;gap:5px;width:30px;cursor:pointer}
+.burger span{width:100%;height:1px;background:var(--text);transition:all .3s}
+
+/* Hero */
+.hero{height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1ec6d6353-c649-492a-8c27-afd22a41b93e.png') center/cover;filter:brightness(0.6)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.3),rgba(10,10,10,0.8))}
+.hero-content{position:relative;z-index:2;padding:0 80px;max-width:900px}
+.hero-tag{font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--accent);margin-bottom:30px;display:flex;align-items:center;gap:15px}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.1;margin-bottom:25px;font-weight:300}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{font-size:1.1rem;color:var(--text2);margin-bottom:40px;max-width:600px;font-weight:300}
+.hero-btns{display:flex;gap:20px;flex-wrap:wrap}
+.btn{padding:16px 36px;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;transition:all .4s;cursor:pointer;border:1px solid var(--border);display:inline-flex;align-items:center;gap:10px}
+.btn-primary{background:var(--accent);color:#000;border-color:var(--accent)}
+.btn-primary:hover{background:transparent;color:var(--accent)}
+.btn-outline:hover{background:var(--glass2);border-color:var(--accent)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:0.7rem;letter-spacing:0.3em;color:var(--text2)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(180deg,var(--accent),transparent);animation:scrollPulse 2s infinite}
+@keyframes scrollPulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* Sections */
+section{padding:120px 80px;position:relative}
+.section-tag{font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:15px}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--accent)}
+.section-title{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:20px;font-weight:300;line-height:1.2}
+.section-sub{color:var(--text2);max-width:600px;margin-bottom:60px;font-weight:300}
+
+/* About */
+.about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img{position:relative;height:600px;overflow:hidden;border-radius:4px}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.about-img:hover img{transform:scale(1.05)}
+.about-img::after{content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:4px;pointer-events:none}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.feature{padding:30px;background:var(--glass);border:1px solid var(--border);border-radius:4px;backdrop-filter:blur(10px);transition:all .4s}
+.feature:hover{border-color:var(--accent);transform:translateY(-5px)}
+.feature-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--accent);margin-bottom:10px}
+.feature h4{font-size:0.9rem;margin-bottom:8px;letter-spacing:0.05em}
+.feature p{font-size:0.8rem;color:var(--text2);line-height:1.6}
+
+/* Catalog */
+.catalog{background:var(--bg2)}
+.catalog-tabs{display:flex;gap:10px;margin-bottom:50px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:20px}
+.tab{padding:12px 24px;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);transition:all .3s;border:1px solid transparent;cursor:pointer}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-color:var(--accent)}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:30px}
+.product{background:var(--glass);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all .5s;backdrop-filter:blur(10px);cursor:pointer}
+.product:hover{transform:translateY(-10px);border-color:var(--accent);box-shadow:var(--shadow)}
+.product-img{height:320px;overflow:hidden;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.product:hover .product-img img{transform:scale(1.08)}
+.product-info{padding:25px}
+.product-cat{font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.product h3{font-size:1.3rem;margin-bottom:10px;font-weight:400}
+.product-desc{font-size:0.85rem;color:var(--text2);margin-bottom:15px;line-height:1.5}
+.product-specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.spec{font-size:0.7rem;padding:5px 10px;background:var(--glass2);border-radius:2px;color:var(--text2)}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:15px;border-top:1px solid var(--border)}
+.price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent)}
+.add-cart{padding:10px 20px;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--accent);color:#000;transition:all .3s;cursor:pointer}
+.add-cart:hover{background:transparent;color:var(--accent)}
+
+/* Calculator */
+.calc{background:var(--bg);position:relative}
+.calc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.calc-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.calc-form{background:var(--glass);border:1px solid var(--border);padding:50px;border-radius:4px;backdrop-filter:blur(10px)}
+.form-group{margin-bottom:25px}
+.form-group label{display:block;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text2);margin-bottom:10px}
+.form-group select,.form-group input{width:100%;padding:15px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.9rem;border-radius:2px;transition:all .3s}
+.form-group select:focus,.form-group input:focus{outline:none;border-color:var(--accent)}
+.calc-result{background:var(--glass);border:1px solid var(--border);padding:50px;border-radius:4px;backdrop-filter:blur(10px);position:sticky;top:120px}
+.calc-result h3{font-size:2rem;margin-bottom:30px}
+.result-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border);font-size:0.9rem}
+.result-row span:first-child{color:var(--text2)}
+.result-total{margin-top:30px;padding-top:20px;border-top:2px solid var(--accent)}
+.result-total .total-price{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--accent);text-align:right}
+
+/* Gallery */
+.gallery{background:var(--bg2)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gallery-item{position:relative;height:400px;overflow:hidden;cursor:pointer;border-radius:4px}
+.gallery-item:nth-child(1){grid-column:span 2}
+.gallery-item:nth-child(4){grid-column:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,0.9));display:flex;flex-direction:column;justify-content:flex-end;padding:30px;opacity:0;transition:opacity .4s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay h4{font-size:1.3rem;margin-bottom:8px}
+.gallery-overlay p{font-size:0.85rem;color:var(--text2)}
+
+/* Reviews */
+.reviews{background:var(--bg)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:30px}
+.review{background:var(--glass);border:1px solid var(--border);padding:40px;border-radius:4px;backdrop-filter:blur(10px);transition:all .4s}
+.review:hover{border-color:var(--accent)}
+.review-header{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+.review-avatar{width:60px;height:60px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#000;font-weight:600}
+.review-name{font-size:1rem;margin-bottom:3px}
+.review-stars{color:var(--accent);font-size:0.85rem;letter-spacing:2px}
+.review-text{font-size:0.9rem;color:var(--text2);line-height:1.7;font-style:italic}
+
+/* Contact */
+.contact{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact-info h3{font-size:2rem;margin-bottom:30px}
+.contact-item{display:flex;align-items:center;gap:20px;margin-bottom:25px;padding:20px;background:var(--glass);border:1px solid var(--border);border-radius:4px;transition:all .3s;cursor:pointer}
+.contact-item:hover{border-color:var(--accent);transform:translateX(10px)}
+.contact-icon{width:50px;height:50px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:22px;height:22px;color:#000}
+.contact-item-text{flex:1}
+.contact-item-text small{font-size:0.7rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:5px}
+.contact-item-text a,.contact-item-text span{font-size:1rem}
+.social-btns{display:flex;gap:15px;margin-top:40px;flex-wrap:wrap}
+.social-btn{padding:15px 25px;border:1px solid var(--border);display:flex;align-items:center;gap:10px;font-size:0.8rem;letter-spacing:0.1em;transition:all .3s;cursor:pointer;text-decoration:none}
+.social-btn:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+.social-btn svg{width:18px;height:18px}
+
+/* Floating buttons */
+.floating{position:fixed;bottom:30px;right:30px;z-index:999;display:flex;flex-direction:column;gap:15px}
+.float-btn{width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,0.5);transition:all .3s;position:relative;text-decoration:none}
+.float-btn:hover{transform:scale(1.1)}
+.float-btn svg{width:24px;height:24px;color:#fff}
+.float-btn.whatsapp{background:#25D366}
+.float-btn.telegram{background:#0088cc}
+.float-btn.phone{background:var(--accent)}
+.float-btn.phone svg{color:#000}
+.float-btn::before{content:attr(data-label);position:absolute;right:70px;background:var(--bg2);padding:8px 15px;border-radius:4px;font-size:0.75rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;border:1px solid var(--border)}
+.float-btn:hover::before{opacity:1}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:var(--bg2);border:1px solid var(--border);border-radius:4px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:50px;position:relative;animation:modalIn .4s}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;cursor:pointer}
+.modal-close:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+.modal h2{font-size:2rem;margin-bottom:10px}
+.modal-sub{color:var(--text2);margin-bottom:30px;font-size:0.9rem}
+.modal-form .form-group{margin-bottom:20px}
+.modal-form input,.modal-form textarea{width:100%;padding:15px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.9rem;border-radius:2px}
+.modal-form textarea{min-height:100px;resize:vertical}
+.modal-form input:focus,.modal-form textarea:focus{outline:none;border-color:var(--accent)}
+.phone-input{display:flex;gap:10px}
+.phone-input select{width:140px;padding:15px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.9rem;border-radius:2px;cursor:pointer}
+.phone-input select option{background:var(--bg);color:var(--text);padding:10px}
+.phone-input input{flex:1}
+.submit-btn{width:100%;padding:18px;background:var(--accent);color:#000;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;transition:all .3s;margin-top:10px;cursor:pointer}
+.submit-btn:hover{background:transparent;color:var(--accent)}
+.success-msg{text-align:center;padding:40px 20px}
+.success-icon{width:80px;height:80px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 30px}
+.success-icon svg{width:40px;height:40px;color:#000}
+
+/* Cart Sidebar */
+.cart-sidebar{position:fixed;top:0;right:-450px;width:450px;max-width:100vw;height:100vh;background:var(--bg2);border-left:1px solid var(--border);z-index:1500;transition:right .4s;display:flex;flex-direction:column}
+.cart-sidebar.active{right:0}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1499;opacity:0;pointer-events:none;transition:opacity .4s}
+.cart-overlay.active{opacity:1;pointer-events:auto}
+.cart-header{padding:30px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-size:1.5rem}
+.cart-items{flex:1;overflow-y:auto;padding:20px 30px}
+.cart-item{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:80px;height:80px;flex-shrink:0;border-radius:4px;overflow:hidden}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:0.95rem;margin-bottom:5px;font-family:'Montserrat',sans-serif;font-weight:500}
+.cart-item-info .item-price{color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+.cart-item-qty{display:flex;align-items:center;gap:10px;margin-top:10px}
+.qty-btn{width:28px;height:28px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:0.9rem;cursor:pointer}
+.qty-btn:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+.cart-item-remove{color:var(--text3);font-size:0.75rem;margin-top:10px;cursor:pointer;transition:color .3s}
+.cart-item-remove:hover{color:#ff4444}
+.cart-footer{padding:30px;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:20px;font-size:1.1rem}
+.cart-total span:last-child{color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:1.5rem}
+.checkout-btn{width:100%;padding:18px;background:var(--accent);color:#000;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;transition:all .3s;cursor:pointer}
+.checkout-btn:hover{background:transparent;color:var(--accent)}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--text2)}
+
+/* Footer */
+footer{background:#000;padding:80px 80px 30px;border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand .logo{font-size:1.8rem;margin-bottom:20px;display:block}
+.footer-brand p{color:var(--text2);font-size:0.85rem;line-height:1.7;max-width:300px}
+.footer-col h4{font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:20px;color:var(--accent)}
+.footer-col a{display:block;color:var(--text2);font-size:0.85rem;margin-bottom:12px;transition:color .3s;cursor:pointer}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{padding-top:30px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-bottom p{font-size:0.8rem;color:var(--text3)}
+.developer-block{background:linear-gradient(135deg,var(--glass),var(--glass2));border:1px solid var(--border);padding:20px 30px;border-radius:4px;cursor:pointer;transition:all .4s;display:flex;align-items:center;gap:15px}
+.developer-block:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 30px rgba(201,168,124,0.1)}
+.developer-block .dev-label{font-size:0.65rem;letter-spacing:0.3em;color:var(--text3);text-transform:uppercase}
+.developer-block .dev-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--accent);letter-spacing:0.1em}
+
+/* Mobile Menu */
+.mobile-menu{position:fixed;top:0;right:-100%;width:100%;height:100vh;background:var(--bg);z-index:1100;transition:right .4s;padding:100px 40px 40px;overflow-y:auto}
+.mobile-menu.active{right:0}
+.mobile-menu a{display:block;padding:20px 0;font-size:1.2rem;border-bottom:1px solid var(--border);letter-spacing:0.1em;cursor:pointer}
+.mobile-close{position:absolute;top:25px;right:25px;width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* Responsive */
+@media(max-width:1024px){
+section{padding:80px 40px}
+.hero-content{padding:0 40px}
+.about-grid,.calc-container,.contact-grid{grid-template-columns:1fr;gap:40px}
+.about-img{height:400px}
+.gallery-grid{grid-template-columns:1fr 1fr}
+.gallery-item:nth-child(1),.gallery-item:nth-child(4){grid-column:span 1}
+.footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+nav{display:none}
+.burger{display:flex}
+}
+@media(max-width:640px){
+header{padding:15px 20px}
+section{padding:60px 20px}
+.hero-content{padding:0 20px}
+.hero h1{font-size:2rem}
+.catalog-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr}
+.gallery-item{height:300px}
+.reviews-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+footer{padding:60px 20px 30px}
+.cart-sidebar{width:100%}
+.modal-content{padding:30px 20px}
+.calc-form,.calc-result{padding:30px 20px}
+.about-features{grid-template-columns:1fr}
+.floating{bottom:20px;right:20px}
+.float-btn{width:50px;height:50px}
+}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .8s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+<div class="splash-glass">
+<div class="splash-shine"></div>
+</div>
+<div class="splash-logo">SHISHA LUXE</div>
+<div class="splash-sub">PREMIUM GLASS SOLUTIONS</div>
+</div>
+
+<!-- Header -->
+<header id="header">
+<div class="logo">SHISHA <span>LUXE</span></div>
+<nav id="nav">
+<a href="#home" data-i18n="nav_home">Главная</a>
+<a href="#about" data-i18n="nav_about">О компании</a>
+<a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+<a href="#works" data-i18n="nav_works">Наши работы</a>
+<a href="#reviews" data-i18n="nav_reviews">Отзывы</a>
+<a href="#calc" data-i18n="nav_calc">Калькулятор</a>
+<a href="#contact" data-i18n="nav_contact">Контакты</a>
+</nav>
+<div class="header-right">
+<div class="lang-switch">
+<button class="lang-btn active" data-lang="ru">RU</button>
+<button class="lang-btn" data-lang="tj">TJ</button>
+</div>
+<button class="cart-btn" onclick="toggleCart()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+<div class="burger" onclick="toggleMobile()">
+<span></span><span></span><span></span>
+</div>
+</div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+<button class="mobile-close" onclick="toggleMobile()">✕</button>
+<a href="#home" onclick="toggleMobile()" data-i18n="nav_home">Главная</a>
+<a href="#about" onclick="toggleMobile()" data-i18n="nav_about">О компании</a>
+<a href="#catalog" onclick="toggleMobile()" data-i18n="nav_catalog">Каталог</a>
+<a href="#works" onclick="toggleMobile()" data-i18n="nav_works">Наши работы</a>
+<a href="#reviews" onclick="toggleMobile()" data-i18n="nav_reviews">Отзывы</a>
+<a href="#calc" onclick="toggleMobile()" data-i18n="nav_calc">Калькулятор</a>
+<a href="#contact" onclick="toggleMobile()" data-i18n="nav_contact">Контакты</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+<div class="hero-bg"></div>
+<div class="hero-content">
+<div class="hero-tag" data-i18n="hero_tag">Премиальное качество</div>
+<h1 data-i18n="hero_title">Душевые кабины и <em>стеклянные конструкции</em> премиального качества</h1>
+<p data-i18n="hero_sub">Изготовление, доставка и монтаж под ключ. Индивидуальный подход к каждому проекту.</p>
+<div class="hero-btns">
+<button class="btn btn-primary" onclick="scrollToCalc()" data-i18n="btn_calc">Рассчитать стоимость</button>
+<button class="btn btn-outline" onclick="openModal()" data-i18n="btn_consult">Получить консультацию</button>
+</div>
+</div>
+<div class="hero-scroll">
+<div class="scroll-line"></div>
+<span data-i18n="scroll">ЛИСТАЙТЕ</span>
+</div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+<div class="fade-in">
+<div class="section-tag" data-i18n="about_tag">О компании</div>
+<h2 class="section-title" data-i18n="about_title">Создаём стеклянные шедевры с 2015 года</h2>
+<p class="section-sub" data-i18n="about_sub">Мы специализируемся на изготовлении премиальных душевых кабин и стеклянных конструкций любой сложности. Каждый проект — это сочетание безупречного качества и современного дизайна.</p>
+</div>
+<div class="about-grid">
+<div class="about-img fade-in">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1a5a8f342-a9e8-4f81-af85-10e00ab3bfd1.png" alt="About">
+</div>
+<div class="about-features fade-in">
+<div class="feature">
+<div class="feature-num">10+</div>
+<h4 data-i18n="feat1_title">Лет опыта</h4>
+<p data-i18n="feat1_desc">Более десяти лет создаём премиальные стеклянные конструкции</p>
+</div>
+<div class="feature">
+<div class="feature-num">500+</div>
+<h4 data-i18n="feat2_title">Проектов</h4>
+<p data-i18n="feat2_desc">Успешно реализованных проектов по всему Таджикистану</p>
+</div>
+<div class="feature">
+<div class="feature-num">5</div>
+<h4 data-i18n="feat3_title">Лет гарантии</h4>
+<p data-i18n="feat3_desc">Гарантия качества на все изделия и монтажные работы</p>
+</div>
+<div class="feature">
+<div class="feature-num">0</div>
+<h4 data-i18n="feat4_title">Бесплатный замер</h4>
+<p data-i18n="feat4_desc">Выезд специалиста и замер абсолютно бесплатно</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Catalog -->
+<section class="catalog" id="catalog">
+<div class="fade-in">
+<div class="section-tag" data-i18n="cat_tag">Каталог</div>
+<h2 class="section-title" data-i18n="cat_title">Наша продукция</h2>
+<p class="section-sub" data-i18n="cat_sub">Премиальные стеклянные конструкции для вашего интерьера</p>
+</div>
+<div class="catalog-tabs fade-in" id="catalogTabs">
+<button class="tab active" data-cat="all" data-i18n="tab_all">Все</button>
+<button class="tab" data-cat="shower" data-i18n="tab_shower">Душевые кабины</button>
+<button class="tab" data-cat="partition" data-i18n="tab_partition">Перегородки</button>
+<button class="tab" data-cat="sliding" data-i18n="tab_sliding">Раздвижные системы</button>
+<button class="tab" data-cat="door" data-i18n="tab_door">Двери</button>
+<button class="tab" data-cat="mirror" data-i18n="tab_mirror">Зеркала</button>
+<button class="tab" data-cat="railing" data-i18n="tab_railing">Ограждения</button>
+</div>
+<div class="catalog-grid" id="catalogGrid"></div>
+</section>
+
+<!-- Calculator -->
+<section class="calc" id="calc">
+<div class="fade-in">
+<div class="section-tag" data-i18n="calc_tag">Калькулятор</div>
+<h2 class="section-title" data-i18n="calc_title">Рассчитайте стоимость</h2>
+<p class="section-sub" data-i18n="calc_sub">Выберите параметры и получите примерную стоимость изделия</p>
+</div>
+<div class="calc-container fade-in">
+<div class="calc-form">
+<div class="form-group">
+<label data-i18n="calc_type">Тип конструкции</label>
+<select id="calcType">
+<option value="shower" data-i18n="opt_shower">Душевая кабина</option>
+<option value="partition" data-i18n="opt_partition">Перегородка</option>
+<option value="door" data-i18n="opt_door">Стеклянная дверь</option>
+<option value="sliding" data-i18n="opt_sliding">Раздвижная система</option>
+<option value="railing" data-i18n="opt_railing">Ограждение</option>
+</select>
+</div>
+<div class="form-group">
+<label data-i18n="calc_width">Ширина (см)</label>
+<input type="number" id="calcWidth" value="100" min="50" max="300">
+</div>
+<div class="form-group">
+<label data-i18n="calc_height">Высота (см)</label>
+<input type="number" id="calcHeight" value="200" min="100" max="300">
+</div>
+<div class="form-group">
+<label data-i18n="calc_thickness">Толщина стекла (мм)</label>
+<select id="calcThickness">
+<option value="6">6 мм</option>
+<option value="8" selected>8 мм</option>
+<option value="10">10 мм</option>
+<option value="12">12 мм</option>
+</select>
+</div>
+<div class="form-group">
+<label data-i18n="calc_color">Цвет стекла</label>
+<select id="calcColor">
+<option value="clear" data-i18n="opt_clear">Прозрачное</option>
+<option value="frosted" data-i18n="opt_frosted">Матовое</option>
+<option value="bronze" data-i18n="opt_bronze">Бронза</option>
+<option value="gray" data-i18n="opt_gray">Серое</option>
+</select>
+</div>
+<div class="form-group">
+<label data-i18n="calc_hardware">Цвет фурнитуры</label>
+<select id="calcHardware">
+<option value="chrome" data-i18n="opt_chrome">Хром</option>
+<option value="black" data-i18n="opt_black">Чёрный</option>
+<option value="gold" data-i18n="opt_gold">Золото</option>
+<option value="brushed" data-i18n="opt_brushed">Матовый хром</option>
+</select>
+</div>
+<div class="form-group">
+<label data-i18n="calc_opening">Тип открывания</label>
+<select id="calcOpening">
+<option value="swing" data-i18n="opt_swing">Распашная</option>
+<option value="sliding" data-i18n="opt_sliding2">Раздвижная</option>
+<option value="pivot" data-i18n="opt_pivot">Поворотная</option>
+</select>
+</div>
+</div>
+<div class="calc-result">
+<h3 data-i18n="calc_result">Ваш заказ</h3>
+<div class="result-row"><span data-i18n="calc_type">Тип</span><span id="resType">Душевая кабина</span></div>
+<div class="result-row"><span data-i18n="calc_size">Размер</span><span id="resSize">100 × 200 см</span></div>
+<div class="result-row"><span data-i18n="calc_thickness">Толщина</span><span id="resThick">8 мм</span></div>
+<div class="result-row"><span data-i18n="calc_color">Цвет стекла</span><span id="resColor">Прозрачное</span></div>
+<div class="result-row"><span data-i18n="calc_hardware">Фурнитура</span><span id="resHardware">Хром</span></div>
+<div class="result-row"><span data-i18n="calc_opening">Открывание</span><span id="resOpening">Распашная</span></div>
+<div class="result-total">
+<div style="font-size:0.8rem;color:var(--text2);margin-bottom:10px" data-i18n="calc_total">Примерная стоимость</div>
+<div class="total-price" id="resTotal">$850</div>
+<button class="btn btn-primary" style="width:100%;margin-top:20px;justify-content:center" onclick="addCalcToCart()" data-i18n="btn_add_cart">Добавить в корзину</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="works">
+<div class="fade-in">
+<div class="section-tag" data-i18n="work_tag">Портфолио</div>
+<h2 class="section-title" data-i18n="work_title">Наши работы</h2>
+<p class="section-sub" data-i18n="work_sub">Реализованные проекты премиум-класса</p>
+</div>
+<div class="gallery-grid fade-in">
+<div class="gallery-item">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1ec6d6353-c649-492a-8c27-afd22a41b93e.png" alt="">
+<div class="gallery-overlay"><h4 data-i18n="work1_title">Душевая кабина в мраморе</h4><p data-i18n="work1_desc">Премиальная кабина с распашной дверью</p></div>
+</div>
+<div class="gallery-item">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1a35d34f2-7ed8-40c4-87b2-073202d05ce2.png" alt="">
+<div class="gallery-overlay"><h4 data-i18n="work2_title">Стеклянная перегородка</h4><p data-i18n="work2_desc">Разделение пространства с чёрным профилем</p></div>
+</div>
+<div class="gallery-item">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1aa374fa2-7a13-478d-8bdb-769fb7e48d5a.png" alt="">
+<div class="gallery-overlay"><h4 data-i18n="work3_title">Угловая душевая</h4><p data-i18n="work3_desc">Угловая кабина с раздвижными дверями</p></div>
+</div>
+<div class="gallery-item">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/152383d0d-4672-489a-9425-152b66e0aa2e.png" alt="">
+<div class="gallery-overlay"><h4 data-i18n="work4_title">Лестничное ограждение</h4><p data-i18n="work4_desc">Стеклянное ограждение с подсветкой</p></div>
+</div>
+<div class="gallery-item">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/11fc41191-1fc2-4ef4-9abb-b5ce4520f90a.png" alt="">
+<div class="gallery-overlay"><h4 data-i18n="work5_title">Раздвижная система</h4><p data-i18n="work5_desc">Матовое стекло с хромированным профилем</p></div>
+</div>
+<div class="gallery-item">
+<img src="https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1c2ebc0a4-b7a1-4e7d-8fb4-d85b9cff8abb.png" alt="">
+<div class="gallery-overlay"><h4 data-i18n="work6_title">Зеркало с подсветкой</h4><p data-i18n="work6_desc">Декоративное зеркало с LED подсветкой</p></div>
+</div>
+</div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews" id="reviews">
+<div class="fade-in">
+<div class="section-tag" data-i18n="rev_tag">Отзывы</div>
+<h2 class="section-title" data-i18n="rev_title">Что говорят наши клиенты</h2>
+<p class="section-sub" data-i18n="rev_sub">Мнения тех, кто уже оценил качество наших работ</p>
+</div>
+<div class="reviews-grid fade-in">
+<div class="review">
+<div class="review-header">
+<div class="review-avatar">А</div>
+<div>
+<div class="review-name">Алишер Рахимов</div>
+<div class="review-stars">★★★★★</div>
+</div>
+</div>
+<p class="review-text" data-i18n="rev1_text">Заказывали душевую кабину на заказ. Качество стекла и фурнитуры превосходное. Монтаж выполнен аккуратно и в срок. Очень довольны результатом!</p>
+</div>
+<div class="review">
+<div class="review-header">
+<div class="review-avatar">М</div>
+<div>
+<div class="review-name">Мадина Саидова</div>
+<div class="review-stars">★★★★★</div>
+</div>
+</div>
+<p class="review-text" data-i18n="rev2_text">Установили стеклянную перегородку в ванной. Смотрится роскошно, как в дорогом отеле. Спасибо команде SHISHA LUXE за профессионализм!</p>
+</div>
+<div class="review">
+<div class="review-header">
+<div class="review-avatar">Ф</div>
+<div>
+<div class="review-name">Фарход Назаров</div>
+<div class="review-stars">★★★★★</div>
+</div>
+</div>
+<p class="review-text" data-i18n="rev3_text">Делали раздвижную систему для офиса. Всё идеально — от замера до установки. Рекомендую всем, кто ценит качество и стиль.</p>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+<div class="fade-in">
+<div class="section-tag" data-i18n="cont_tag">Контакты</div>
+<h2 class="section-title" data-i18n="cont_title">Свяжитесь с нами</h2>
+<p class="section-sub" data-i18n="cont_sub">Мы всегда на связи и готовы ответить на ваши вопросы</p>
+</div>
+<div class="contact-grid fade-in">
+<div class="contact-info">
+<a href="tel:+992200305172" class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+</div>
+<div class="contact-item-text">
+<small data-i18n="cont_phone">Телефон</small>
+<span>+992 20 030 5172</span>
+</div>
+</a>
+<a href="https://wa.me/992200305172" target="_blank" class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</div>
+<div class="contact-item-text">
+<small>WhatsApp</small>
+<span>+992 20 030 5172</span>
+</div>
+</a>
+<a href="https://t.me/tilloew7" target="_blank" class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+</div>
+<div class="contact-item-text">
+<small>Telegram</small>
+<span>@tilloew7</span>
+</div>
+</a>
+<a href="https://www.instagram.com/shisha__luxe" target="_blank" class="contact-item">
+<div class="contact-icon">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+</div>
+<div class="contact-item-text">
+<small>Instagram</small>
+<span>@shisha__luxe</span>
+</div>
+</a>
+<div class="social-btns">
+<a href="https://wa.me/992200305172" target="_blank" class="social-btn">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+WhatsApp
+</a>
+<a href="https://t.me/tilloew7" target="_blank" class="social-btn">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+Telegram
+</a>
+<a href="https://www.instagram.com/shisha__luxe" target="_blank" class="social-btn">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+Instagram
+</a>
+<a href="tel:+992200305172" class="social-btn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+Позвонить
+</a>
+</div>
+</div>
+<div style="background:var(--glass);border:1px solid var(--border);border-radius:4px;overflow:hidden;height:100%;min-height:400px">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d191759.96982850694!2d68.65580245!3d38.55977445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38b5c9e0c7e4e4e1%3A0x0!2z0JrRg9C70LXQvdC4!5e0!3m2!1sru!2s!4v1234567890" width="100%" height="100%" style="border:0;filter:invert(90%) hue-rotate(180deg)" allowfullscreen loading="lazy"></iframe>
+</div>
+</div>
+</section>
+
+<!-- Floating Buttons -->
+<div class="floating">
+<a href="https://wa.me/992200305172" target="_blank" class="float-btn whatsapp" data-label="WhatsApp">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<a href="https://t.me/tilloew7" target="_blank" class="float-btn telegram" data-label="Telegram">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+</a>
+<a href="https://www.instagram.com/shisha__luxe" target="_blank" class="float-btn instagram" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" data-label="Instagram">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+</a>
+<a href="tel:+992200305172" class="float-btn phone" data-label="Позвонить">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+</a>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header">
+<h3 data-i18n="cart_title">Корзина</h3>
+<button class="modal-close" onclick="toggleCart()">✕</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer">
+<div class="cart-total">
+<span data-i18n="cart_total">Итого:</span>
+<span id="cartTotal">$0</span>
+</div>
+<button class="checkout-btn" onclick="checkout()" data-i18n="btn_checkout">Оформить заказ</button>
+</div>
+</div>
+
+<!-- Modal Form -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<div id="modalForm">
+<h2 data-i18n="modal_title">Оставить заявку</h2>
+<p class="modal-sub" data-i18n="modal_sub">Заполните форму и мы свяжемся с вами в ближайшее время</p>
+<form class="modal-form" onsubmit="submitForm(event)">
+<div class="form-group">
+<label data-i18n="form_name">Как к вам обращаться</label>
+<input type="text" required id="formName">
+</div>
+<div class="form-group">
+<label data-i18n="form_phone">Номер телефона</label>
+<div class="phone-input">
+<select id="formCountry">
+<option value="+992">🇹🇯 +992</option>
+<option value="+7">🇷 +7</option>
+<option value="+7">🇰🇿 +7</option>
+<option value="+996">🇰 +996</option>
+<option value="+998">🇺🇿 +998</option>
+</select>
+<input type="tel" required id="formPhone" placeholder="20 030 51 72">
+</div>
+</div>
+<div class="form-group">
+<label data-i18n="form_msg">Сообщение</label>
+<textarea id="formMsg"></textarea>
+</div>
+<button type="submit" class="submit-btn" data-i18n="btn_submit">Отправить заявку</button>
+</form>
+</div>
+<div id="modalSuccess" style="display:none">
+<div class="success-msg">
+<div class="success-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+</div>
+<h2 data-i18n="success_title">Спасибо!</h2>
+<p class="modal-sub" data-i18n="success_text">Благодарим вас за обращение. Мы получили вашу заявку и свяжемся с вами в ближайшее время.</p>
+<button class="btn btn-primary" style="margin-top:20px" onclick="closeModal()" data-i18n="btn_close">Закрыть</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<span class="logo">SHISHA <span style="color:var(--accent)">LUXE</span></span>
+<p data-i18n="footer_desc">Премиальные стеклянные конструкции и душевые кабины на заказ. Изготовление, доставка и монтаж под ключ.</p>
+</div>
+<div class="footer-col">
+<h4 data-i18n="footer_nav">Навигация</h4>
+<a href="#home" data-i18n="nav_home">Главная</a>
+<a href="#about" data-i18n="nav_about">О компании</a>
+<a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+<a href="#works" data-i18n="nav_works">Наши работы</a>
+</div>
+<div class="footer-col">
+<h4 data-i18n="footer_prod">Продукция</h4>
+<a href="#catalog" data-i18n="tab_shower">Душевые кабины</a>
+<a href="#catalog" data-i18n="tab_partition">Перегородки</a>
+<a href="#catalog" data-i18n="tab_door">Двери</a>
+<a href="#catalog" data-i18n="tab_mirror">Зеркала</a>
+</div>
+<div class="footer-col">
+<h4 data-i18n="footer_cont">Контакты</h4>
+<a href="tel:+992200305172">+992 20 030 5172</a>
+<a href="https://wa.me/992200305172" target="_blank">WhatsApp</a>
+<a href="https://t.me/tilloew7" target="_blank">Telegram</a>
+<a href="https://www.instagram.com/shisha__luxe" target="_blank">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 SHISHA LUXE. Все права защищены.</p>
+<div class="developer-block" onclick="window.open('https://t.me/tilloew7','_blank')">
+<div>
+<div class="dev-label" data-i18n="dev_label">Разработчик сайта</div>
+<div class="dev-name">ANUSHERVON</div>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+</div>
+</div>
+</footer>
+
+<script>
+// Translations
+const i18n={
+ru:{
+nav_home:"Главная",nav_about:"О компании",nav_catalog:"Каталог",nav_works:"Наши работы",nav_reviews:"Отзывы",nav_calc:"Калькулятор",nav_contact:"Контакты",
+hero_tag:"Премиальное качество",hero_title:'Душевые кабины и <em>стеклянные конструкции</em> премиального качества',hero_sub:"Изготовление, доставка и монтаж под ключ. Индивидуальный подход к каждому проекту.",
+btn_calc:"Рассчитать стоимость",btn_consult:"Получить консультацию",scroll:"ЛИСТАЙТЕ",
+about_tag:"О компании",about_title:"Создаём стеклянные шедевры с 2015 года",about_sub:"Мы специализируемся на изготовлении премиальных душевых кабин и стеклянных конструкций любой сложности. Каждый проект — это сочетание безупречного качества и современного дизайна.",
+feat1_title:"Лет опыта",feat1_desc:"Более десяти лет создаём премиальные стеклянные конструкции",
+feat2_title:"Проектов",feat2_desc:"Успешно реализованных проектов по всему Таджикистану",
+feat3_title:"Лет гарантии",feat3_desc:"Гарантия качества на все изделия и монтажные работы",
+feat4_title:"Бесплатный замер",feat4_desc:"Выезд специалиста и замер абсолютно бесплатно",
+cat_tag:"Каталог",cat_title:"Наша продукция",cat_sub:"Премиальные стеклянные конструкции для вашего интерьера",
+tab_all:"Все",tab_shower:"Душевые кабины",tab_partition:"Перегородки",tab_sliding:"Раздвижные системы",tab_door:"Двери",tab_mirror:"Зеркала",tab_railing:"Ограждения",
+calc_tag:"Калькулятор",calc_title:"Рассчитайте стоимость",calc_sub:"Выберите параметры и получите примерную стоимость изделия",
+calc_type:"Тип конструкции",calc_width:"Ширина (см)",calc_height:"Высота (см)",calc_thickness:"Толщина стекла (мм)",calc_color:"Цвет стекла",calc_hardware:"Цвет фурнитуры",calc_opening:"Тип открывания",calc_result:"Ваш заказ",calc_size:"Размер",calc_total:"Примерная стоимость",
+opt_shower:"Душевая кабина",opt_partition:"Перегородка",opt_door:"Стеклянная дверь",opt_sliding:"Раздвижная система",opt_railing:"Ограждение",
+opt_clear:"Прозрачное",opt_frosted:"Матовое",opt_bronze:"Бронза",opt_gray:"Серое",
+opt_chrome:"Хром",opt_black:"Чёрный",opt_gold:"Золото",opt_brushed:"Матовый хром",
+opt_swing:"Распашная",opt_sliding2:"Раздвижная",opt_pivot:"Поворотная",
+btn_add_cart:"Добавить в корзину",
+work_tag:"Портфолио",work_title:"Наши работы",work_sub:"Реализованные проекты премиум-класса",
+work1_title:"Душевая кабина в мраморе",work1_desc:"Премиальная кабина с распашной дверью",
+work2_title:"Стеклянная перегородка",work2_desc:"Разделение пространства с чёрным профилем",
+work3_title:"Угловая душевая",work3_desc:"Угловая кабина с раздвижными дверями",
+work4_title:"Лестничное ограждение",work4_desc:"Стеклянное ограждение с подсветкой",
+work5_title:"Раздвижная система",work5_desc:"Матовое стекло с хромированным профилем",
+work6_title:"Зеркало с подсветкой",work6_desc:"Декоративное зеркало с LED подсветкой",
+rev_tag:"Отзывы",rev_title:"Что говорят наши клиенты",rev_sub:"Мнения тех, кто уже оценил качество наших работ",
+rev1_text:"Заказывали душевую кабину на заказ. Качество стекла и фурнитуры превосходное. Монтаж выполнен аккуратно и в срок. Очень довольны результатом!",
+rev2_text:"Установили стеклянную перегородку в ванной. Смотрится роскошно, как в дорогом отеле. Спасибо команде SHISHA LUXE за профессионализм!",
+rev3_text:"Делали раздвижную систему для офиса. Всё идеально — от замера до установки. Рекомендую всем, кто ценит качество и стиль.",
+cont_tag:"Контакты",cont_title:"Свяжитесь с нами",cont_sub:"Мы всегда на связи и готовы ответить на ваши вопросы",cont_phone:"Телефон",
+cart_title:"Корзина",cart_total:"Итого:",btn_checkout:"Оформить заказ",
+modal_title:"Оставить заявку",modal_sub:"Заполните форму и мы свяжемся с вами в ближайшее время",
+form_name:"Как к вам обращаться",form_phone:"Номер телефона",form_msg:"Сообщение",btn_submit:"Отправить заявку",
+success_title:"Спасибо!",success_text:"Благодарим вас за обращение. Мы получили вашу заявку и свяжемся с вами в ближайшее время.",btn_close:"Закрыть",
+footer_desc:"Премиальные стеклянные конструкции и душевые кабины на заказ. Изготовление, доставка и монтаж под ключ.",
+footer_nav:"Навигация",footer_prod:"Продукция",footer_cont:"Контакты",dev_label:"Разработчик сайта",
+prod1_name:"Душевая кабина Premium",prod1_desc:"Угловая кабина с распашной дверью из закалённого стекла",
+prod2_name:"Душевая перегородка",prod2_desc:"Безрамная перегородка для зонирования ванной",
+prod3_name:"Раздвижная система",prod3_desc:"Система с матовым стеклом и хромированным профилем",
+prod4_name:"Стеклянная дверь",prod4_desc:"Распашная дверь из закалённого стекла 10 мм",
+prod5_name:"Зеркало с подсветкой",prod5_desc:"Декоративное зеркало с LED подсветкой",
+prod6_name:"Лестничное ограждение",prod6_desc:"Ограждение из закалённого стекла с хромированными стойками",
+prod7_name:"Душевая кабина Black",prod7_desc:"Стильная кабина с чёрным профилем",
+prod8_name:"Угловая кабина",prod8_desc:"Компактная угловая кабина для небольших ванных",
+btn_cart:"В корзину",
+empty_cart:"Корзина пуста"
+},
+tj:{
+nav_home:"Асосӣ",nav_about:"Дар бораи мо",nav_catalog:"Каталог",nav_works:"Корҳои мо",nav_reviews:"Баҳоҳо",nav_calc:"Калкулятор",nav_contact:"Тамос",
+hero_tag:"Сифати олӣ",hero_title:'Кабинаҳои душ ва <em>сохтмонҳои шишагӣ</em> бо сифати олӣ',hero_sub:"Сохтан, расонидан ва насб кардан. Муносибати инфиродӣ ба ҳар як лоиҳа.",
+btn_calc:"исоб кардани нарх",btn_consult:"Маслиҳат гирифтан",scroll:"ПОЁН РАВЕД",
+about_tag:"Дар бораи мо",about_title:"Аз соли 2015 шедеврҳои шишагӣ месозем",about_sub:"Мо дар сохтани кабинаҳои души олӣ ва сохтмонҳои шишагӣ ихтисос дорем. Ҳар як лоиҳа ин омезиши сифати беҳтарин ва дизайни муосир аст.",
+feat1_title:"Сол таҷриба",feat1_desc:"Беш аз даҳ сол сохтмонҳои шишагии олӣ месозем",
+feat2_title:"Лоиҳаҳо",feat2_desc:"Лоиҳаҳои бо муваффақият иҷрошуда дар Тоҷикистон",
+feat3_title:"Сол кафолат",feat3_desc:"Кафолати сифат барои ҳамаи маҳсулот ва корҳои насб",
+feat4_title:"Ченкунии ройгон",feat4_desc:"Баромадани мутахассис ва ченкунӣ комилан ройгон",
+cat_tag:"Каталог",cat_title:"Маҳсулоти мо",cat_sub:"Сохтмонҳои шишагии олӣ барои интерйери шумо",
+tab_all:"Ҳама",tab_shower:"Кабинаҳои душ",tab_partition:"Деворҳо",tab_sliding:"Системаҳои лағжанда",tab_door:"Дарҳо",tab_mirror:"Оинаҳо",tab_railing:"Ҳисорҳо",
+calc_tag:"Калкулятор",calc_title:"Нархро ҳисоб кунед",calc_sub:"Параметрҳоро интихоб кунед ва нархи тахминиро гиред",
+calc_type:"Навъи сохтмон",calc_width:"Васеъӣ (см)",calc_height:"Баландӣ (см)",calc_thickness:"афсии шиша (мм)",calc_color:"Ранги шиша",calc_hardware:"Ранги фурнитура",calc_opening:"Навъи кушодан",calc_result:"Фармоиши шумо",calc_size:"Андоза",calc_total:"Нархи тахминӣ",
+opt_shower:"Кабинаи душ",opt_partition:"Девор",opt_door:"Дари шишагӣ",opt_sliding:"Системаи лағжанда",opt_railing:"Ҳисор",
+opt_clear:"Шаффоф",opt_frosted:"Мат",opt_bronze:"Бронза",opt_gray:"Хокистарӣ",
+opt_chrome:"Хром",opt_black:"Сиёҳ",opt_gold:"Тилло",opt_brushed:"Хроми мат",
+opt_swing:"Кушодашаванда",opt_sliding2:"Лағжанда",opt_pivot:"Гардишкунанда",
+btn_add_cart:"Ба сабад",
+work_tag:"Портфолио",work_title:"Корҳои мо",work_sub:"Лоиҳаҳои иҷрошудаи синфи олӣ",
+work1_title:"Кабинаи душ дар мармар",work1_desc:"Кабинаи олӣ бо дари кушодашаванда",
+work2_title:"Девори шишагӣ",work2_desc:"Ҷудо кардани фазо бо профили сиёҳ",
+work3_title:"Души кунҷӣ",work3_desc:"Кабинаи кунҷӣ бо дарҳои лағжанда",
+work4_title:"Ҳисори зина",work4_desc:"исори шишагӣ бо равшанӣ",
+work5_title:"Системаи лағжанда",work5_desc:"Шишаи мат бо профили хромӣ",
+work6_title:"Оина бо равшанӣ",work6_desc:"Оинаи декоративӣ бо равшании LED",
+rev_tag:"Баҳоҳо",rev_title:"Муштариёни мо чӣ мегӯянд",rev_sub:"Фикрҳои онҳое, ки аллакай сифати кори моро баҳо доданд",
+rev1_text:"Кабинаи душро фармоиш додем. Сифати шиша ва фурнитура олӣ аст. Насб бо дақиқӣ ва дар муҳлат иҷро шуд. Аз натиҷа хеле қаноатмандем!",
+rev2_text:"Девори шишагиро дар ҳаммом насб кардем. Тавре ки дар меҳмонхонаи гаронбаҳо менамояд. Ташаккур ба дастаи SHISHA LUXE барои касбият!",
+rev3_text:"Системаи лағжандаро барои офис сохтем. Ҳама чиз комил аст — аз ченкунӣ то насб. Ба ҳамаи онҳое, ки сифат ва услубро қадр мекунанд, тавсия медиҳам.",
+cont_tag:"Тамос",cont_title:"Бо мо тамос гиред",cont_sub:"Мо ҳамеша дар тамосем ва омодаем ба саволҳои шумо ҷавоб диҳем",cont_phone:"Телефон",
+cart_title:"Сабад",cart_total:"Ҷамъ:",btn_checkout:"Фармоиш додан",
+modal_title:"Дархост гузоштан",modal_sub:"Формаро пур кунед ва мо бо шумо дар тамос мешавем",
+form_name:"Номи шумо",form_phone:"Рақами телефон",form_msg:"Паём",btn_submit:"Дархост фиристодан",
+success_title:"Ташаккур!",success_text:"Ташаккур барои муроҷиат. Мо дархости шуморо гирифтем ва дар наздиктарин вақт бо шумо тамос мегирем.",btn_close:"Пӯшидан",
+footer_desc:"Сохтмонҳои шишагии олӣ ва кабинаҳои душ бо фармоиш. Сохтан, расонидан ва насб.",
+footer_nav:"Навигатсия",footer_prod:"Маҳсулот",footer_cont:"Тамос",dev_label:"Созандаи сайт",
+prod1_name:"Кабинаи души Premium",prod1_desc:"Кабинаи кунҷӣ бо дари кушодашаванда аз шишаи тобнок",
+prod2_name:"Девори душ",prod2_desc:"Девори берам барои зониронии ҳаммом",
+prod3_name:"Системаи лағжанда",prod3_desc:"Система бо шишаи мат ва профили хромӣ",
+prod4_name:"Дари шишагӣ",prod4_desc:"Дари кушодашаванда аз шишаи тобнок 10 мм",
+prod5_name:"Оина бо равшанӣ",prod5_desc:"Оинаи декоративӣ бо равшании LED",
+prod6_name:"Ҳисори зина",prod6_desc:"Ҳисор аз шишаи тобнок бо сутунҳои хромӣ",
+prod7_name:"Кабинаи души Black",prod7_desc:"Кабинаи услубӣ бо профили сиёҳ",
+prod8_name:"Кабинаи кунҷӣ",prod8_desc:"Кабинаи кунҷии хурд барои ҳаммомҳои хурд",
+btn_cart:"Ба сабад",
+empty_cart:"Сабад холӣ аст"
+}
+};
+
+let currentLang='ru';
+let cart=[];
+
+// Products
+const products=[
+{id:1,cat:'shower',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1ec6d6353-c649-492a-8c27-afd22a41b93e.png',price:1200,thick:'8мм',glass:'Прозрачное',hw:'Хром',size:'100×100×200 см'},
+{id:2,cat:'partition',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1a35d34f2-7ed8-40c4-87b2-073202d05ce2.png',price:800,thick:'10мм',glass:'Матовое',hw:'Чёрный',size:'150×220 см'},
+{id:3,cat:'sliding',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/11fc41191-1fc2-4ef4-9abb-b5ce4520f90a.png',price:1500,thick:'8мм',glass:'Матовое',hw:'Хром',size:'200×220 см'},
+{id:4,cat:'door',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1008418e0-7288-457b-9478-498646084176.png',price:600,thick:'10мм',glass:'Прозрачное',hw:'Хром',size:'90×210 см'},
+{id:5,cat:'mirror',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1c2ebc0a4-b7a1-4e7d-8fb4-d85b9cff8abb.png',price:450,thick:'6мм',glass:'Зеркало',hw:'LED',size:'80×120 см'},
+{id:6,cat:'railing',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/152383d0d-4672-489a-9425-152b66e0aa2e.png',price:900,thick:'12мм',glass:'Прозрачное',hw:'Хром',size:'по проекту'},
+{id:7,cat:'shower',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1aa374fa2-7a13-478d-8bdb-769fb7e48d5a.png',price:1400,thick:'8мм',glass:'Прозрачное',hw:'Чёрный',size:'110×110×210 см'},
+{id:8,cat:'shower',img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/113069db5-41c2-40b7-94f9-8ef6eeea5b73.png',price:1100,thick:'8мм',glass:'Прозрачное',hw:'Хром',size:'90×90×200 см'}
+];
+
+// Splash
+setTimeout(()=>{document.getElementById('splash').classList.add('hidden')},3500);
+
+// Header scroll
+window.addEventListener('scroll',()=>{
+const h=document.getElementById('header');
+if(window.scrollY>50)h.classList.add('scrolled');
+else h.classList.remove('scrolled');
+});
+
+// Language
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+btn.addEventListener('click',()=>{
+document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+currentLang=btn.dataset.lang;
+applyTranslations();
+renderCatalog();
+updateCalc();
+renderCart();
+});
+});
+
+function applyTranslations(){
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+const key=el.dataset.i18n;
+if(i18n[currentLang][key]){
+if(key==='hero_title')el.innerHTML=i18n[currentLang][key];
+else el.textContent=i18n[currentLang][key];
+}
+});
+}
+
+// Mobile menu
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('active')}
+
+// Catalog
+let currentCat='all';
+document.querySelectorAll('.tab').forEach(tab=>{
+tab.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+tab.classList.add('active');
+currentCat=tab.dataset.cat;
+renderCatalog();
+});
+});
+
+function renderCatalog(){
+const grid=document.getElementById('catalogGrid');
+const filtered=currentCat==='all'?products:products.filter(p=>p.cat===currentCat);
+grid.innerHTML=filtered.map(p=>`
+<div class="product">
+<div class="product-img"><img src="${p.img}" alt=""></div>
+<div class="product-info">
+<div class="product-cat">${getCatName(p.cat)}</div>
+<h3>${i18n[currentLang][`prod${p.id}_name`]||p.name}</h3>
+<p class="product-desc">${i18n[currentLang][`prod${p.id}_desc`]||p.desc}</p>
+<div class="product-specs">
+<span class="spec">${p.thick}</span>
+<span class="spec">${p.glass}</span>
+<span class="spec">${p.hw}</span>
+<span class="spec">${p.size}</span>
+</div>
+<div class="product-bottom">
+<div class="price">$${p.price}</div>
+<button class="add-cart" onclick="addToCart(${p.id})">${i18n[currentLang].btn_cart}</button>
+</div>
+</div>
+</div>
+`).join('');
+}
+
+function getCatName(cat){
+const names={shower:i18n[currentLang].tab_shower,partition:i18n[currentLang].tab_partition,sliding:i18n[currentLang].tab_sliding,door:i18n[currentLang].tab_door,mirror:i18n[currentLang].tab_mirror,railing:i18n[currentLang].tab_railing};
+return names[cat]||cat;
+}
+
+// Cart
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+const existing=cart.find(x=>x.id===id);
+if(existing)existing.qty++;
+else cart.push({...p,qty:1});
+updateCartCount();
+renderCart();
+showCartNotif();
+}
+
+function updateCartCount(){
+document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function renderCart(){
+const items=document.getElementById('cartItems');
+if(cart.length===0){
+items.innerHTML=`<div class="cart-empty">${i18n[currentLang].empty_cart}</div>`;
+document.getElementById('cartTotal').textContent='$0';
+return;
+}
+items.innerHTML=cart.map(i=>`
+<div class="cart-item">
+<div class="cart-item-img"><img src="${i.img}" alt=""></div>
+<div class="cart-item-info">
+<h4>${i18n[currentLang][`prod${i.id}_name`]||i.name}</h4>
+<div class="item-price">$${i.price}</div>
+<div class="cart-item-qty">
+<button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+<span>${i.qty}</span>
+<button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+</div>
+<div class="cart-item-remove" onclick="removeFromCart(${i.id})">Удалить</div>
+</div>
+</div>
+`).join('');
+const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+document.getElementById('cartTotal').textContent='$'+total;
+}
+
+function changeQty(id,d){
+const i=cart.find(x=>x.id===id);
+if(i){i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id)}
+updateCartCount();renderCart();
+}
+
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartCount();renderCart()}
+
+function toggleCart(){
+document.getElementById('cartSidebar').classList.toggle('active');
+document.getElementById('cartOverlay').classList.toggle('active');
+}
+
+function checkout(){
+if(cart.length===0)return;
+toggleCart();
+openModal();
+}
+
+function showCartNotif(){
+const btn=document.querySelector('.cart-btn');
+btn.style.transform='scale(1.2)';
+setTimeout(()=>btn.style.transform='',300);
+}
+
+// Calculator
+function updateCalc(){
+const type=document.getElementById('calcType').value;
+const w=document.getElementById('calcWidth').value;
+const h=document.getElementById('calcHeight').value;
+const t=document.getElementById('calcThickness').value;
+const c=document.getElementById('calcColor').value;
+const hw=document.getElementById('calcHardware').value;
+const o=document.getElementById('calcOpening').value;
+const typeNames={shower:i18n[currentLang].opt_shower,partition:i18n[currentLang].opt_partition,door:i18n[currentLang].opt_door,sliding:i18n[currentLang].opt_sliding,railing:i18n[currentLang].opt_railing};
+const colorNames={clear:i18n[currentLang].opt_clear,frosted:i18n[currentLang].opt_frosted,bronze:i18n[currentLang].opt_bronze,gray:i18n[currentLang].opt_gray};
+const hwNames={chrome:i18n[currentLang].opt_chrome,black:i18n[currentLang].opt_black,gold:i18n[currentLang].opt_gold,brushed:i18n[currentLang].opt_brushed};
+const openNames={swing:i18n[currentLang].opt_swing,sliding:i18n[currentLang].opt_sliding2,pivot:i18n[currentLang].opt_pivot};
+document.getElementById('resType').textContent=typeNames[type];
+document.getElementById('resSize').textContent=`${w} × ${h} см`;
+document.getElementById('resThick').textContent=`${t} мм`;
+document.getElementById('resColor').textContent=colorNames[c];
+document.getElementById('resHardware').textContent=hwNames[hw];
+document.getElementById('resOpening').textContent=openNames[o];
+const base={shower:500,partition:300,door:250,sliding:400,railing:350};
+const thickMult={6:1,8:1.3,10:1.6,12:2};
+const colorMult={clear:1,frosted:1.2,bronze:1.4,gray:1.3};
+const hwMult={chrome:1,black:1.1,gold:1.5,brushed:1.2};
+const openMult={swing:1,sliding:1.3,pivot:1.2};
+const area=(w*h)/10000;
+const price=Math.round((base[type]+area*200)*thickMult[t]*colorMult[c]*hwMult[hw]*openMult[o]);
+document.getElementById('resTotal').textContent='$'+price;
+}
+['calcType','calcWidth','calcHeight','calcThickness','calcColor','calcHardware','calcOpening'].forEach(id=>{
+document.getElementById(id).addEventListener('change',updateCalc);
+document.getElementById(id).addEventListener('input',updateCalc);
+});
+
+function addCalcToCart(){
+const price=parseInt(document.getElementById('resTotal').textContent.replace('$',''));
+const type=document.getElementById('calcType').value;
+cart.push({id:Date.now(),img:'https://image.qwenlm.ai/public_source/10e422d2-83d4-46e0-a924-4983dbe48e4e/1ec6d6353-c649-492a-8c27-afd22a41b93e.png',price,qty:1,name:'Custom'});
+updateCartCount();renderCart();toggleCart();
+}
+
+// Modal
+function openModal(){document.getElementById('modal').classList.add('active');document.getElementById('modalForm').style.display='block';document.getElementById('modalSuccess').style.display='none'}
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+function submitForm(e){e.preventDefault();document.getElementById('modalForm').style.display='none';document.getElementById('modalSuccess').style.display='block'}
+
+function scrollToCalc(){document.getElementById('calc').scrollIntoView({behavior:'smooth'})}
+
+// Fade in
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Init
+renderCatalog();
+updateCalc();
+renderCart();
+applyTranslations();
+</script>
+</body>
+</html>
+
